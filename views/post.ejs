@@ -1,0 +1,21 @@
+﻿<% const title = post.title; %>
+<%- include('partials/header', { title: title, user: user }) %>
+<div class="card post-detail">
+  <h1 class="post-title"><%= post.title %></h1>
+  <div class="post-meta">
+    发布于: <%= post.createdAt.toLocaleString() %> 
+    | 作者: <%= post.author ? post.author.username : '匿名' %>
+  </div>
+  <div class="post-content">
+    <%= post.content.replace(/\n/g, '<br>') %>
+  </div>
+  <div class="actions">
+    <a href="/posts" class="btn btn-secondary">← 返回列表</a>
+    <% if (user && user._id.toString() === post.author._id.toString()) { %>
+      <form method="POST" action="/posts/<%= post._id %>/delete" onsubmit="return confirm('确定删除？')" style="display: inline;">
+        <button type="submit" class="btn btn-danger">删除文章</button>
+      </form>
+    <% } %>
+  </div>
+</div>
+<%- include('partials/footer') %>

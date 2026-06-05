@@ -1,0 +1,36 @@
+﻿<% const title = '文章列表'; %>
+<%- include('partials/header', { title: title, user: user }) %>
+<% if (user) { %>
+  <div style="margin-bottom: 1rem; text-align: right;">
+    <a href="/posts/new" class="btn">➕ 写新文章</a>
+  </div>
+<% } %>
+<% if (posts.length === 0) { %>
+  <div class="card" style="text-align: center;">
+    <p>还没有任何文章，<a href="/posts/new">创建第一篇</a>！</p>
+  </div>
+<% } else { %>
+  <% posts.forEach(post => { %>
+    <div class="card">
+      <h2 class="post-title">
+        <a href="/posts/<%= post._id %>"><%= post.title %></a>
+      </h2>
+      <div class="post-meta">
+        发布于: <%= post.createdAt.toLocaleString() %> 
+        | 作者: <%= post.author ? post.author.username : '匿名' %>
+      </div>
+      <div class="post-content">
+        <%= post.content.length > 200 ? post.content.substring(0, 200) + '...' : post.content %>
+      </div>
+      <div class="actions">
+        <a href="/posts/<%= post._id %>" class="btn btn-secondary">阅读全文</a>
+        <% if (user && user._id.toString() === post.author._id.toString()) { %>
+          <form method="POST" action="/posts/<%= post._id %>/delete" onsubmit="return confirm('确定删除？')" style="display: inline;">
+            <button type="submit" class="btn btn-danger">删除</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  <% }); %>
+<% } %>
+<%- include('partials/footer') %>

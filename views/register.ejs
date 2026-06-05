@@ -1,0 +1,24 @@
+﻿<% const title = '用户注册'; %>
+<%- include('partials/header', { title: title, user: user }) %>
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+  <h2>注册新账号</h2>
+  <form method="POST" action="/register">
+    <div class="form-group">
+      <label>用户名</label>
+      <input type="text" name="username" required placeholder="至少3个字符">
+    </div>
+    <div class="form-group">
+      <label>邮箱</label>
+      <input type="email" name="email" required placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>密码</label>
+      <input type="password" name="password" required placeholder="至少6位">
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn">注册</button>
+      <a href="/login" class="btn btn-secondary">已有账号？登录</a>
+    </div>
+  </form>
+</div>
+<%- include('partials/footer') %>
